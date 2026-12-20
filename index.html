@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05060f">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ProModeOS">
+<title>ProModeOS passi</title>
+<style>
+  :root { --fondo:#05060f; --carta:#0d1024; --riga:#1d2247; --testo:#e9ecff; --tenue:#98a0c8; --ciano:#19d8ff; --rosa:#ff28c8; --verde:#3ddc84; --giallo:#ffc94d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--fondo); color:var(--testo); font:16px/1.5 "Segoe UI", system-ui, sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:#05060ff2; border-bottom:1px solid var(--riga); padding:14px 20px 12px; }
+  .dentro { max-width:900px; margin:0 auto; }
+  h1 { margin:0 0 8px; font-size:22px; letter-spacing:.5px; text-wrap:balance; }
+  h1 b { color:var(--rosa); }
+  .barra { height:10px; background:var(--riga); border-radius:6px; overflow:hidden; }
+  .barra i { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--ciano),var(--rosa)); transition:width .25s; }
+  .stato { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; margin-top:8px; color:var(--tenue); font-size:14px; }
+  .stato strong { color:var(--testo); }
+  .stato .spazio { flex:1; }
+  button { font:inherit; font-size:14px; color:var(--testo); background:var(--carta); border:1px solid var(--riga); border-radius:6px; padding:6px 12px; cursor:pointer; }
+  button:hover { border-color:var(--ciano); }
+  main { padding:18px 20px 80px; }
+  h2 { font-size:15px; letter-spacing:2px; text-transform:uppercase; color:var(--ciano); margin:30px 0 4px; }
+  h2 small { color:var(--tenue); letter-spacing:0; text-transform:none; font-weight:400; margin-left:8px; }
+  .intro { color:var(--tenue); margin:0 0 12px; font-size:15px; }
+  .passo { background:var(--carta); border:1px solid var(--riga); border-left:4px solid var(--riga); border-radius:8px; margin:10px 0; padding:12px 14px; }
+  .passo.ora { border-left-color:var(--ciano); box-shadow:0 0 0 1px #19d8ff33; }
+  .passo.fatto { border-left-color:var(--verde); opacity:.62; }
+  .passo.fatto .titolo { text-decoration:line-through; text-decoration-color:#ffffff55; }
+  .testa { display:flex; gap:12px; align-items:flex-start; }
+  .testa input { width:24px; height:24px; margin:2px 0 0; accent-color:var(--verde); flex:none; cursor:pointer; }
+  .titolo { font-weight:600; font-size:17px; cursor:pointer; flex:1; }
+  .n { color:var(--tenue); font-weight:400; margin-right:6px; font-variant-numeric:tabular-nums; }
+  .chi { flex:none; font-size:12px; padding:2px 8px; border-radius:10px; border:1px solid; white-space:nowrap; margin-top:3px; }
+  .chi.lapo { color:var(--rosa); } .chi.script { color:var(--ciano); } .chi.manda { color:var(--giallo); }
+  .ora-fatto { flex:none; color:var(--tenue); font-size:13px; margin-top:4px; font-variant-numeric:tabular-nums; }
+  .corpo { margin:8px 0 0 36px; }
+  .corpo ul { margin:4px 0; padding-left:20px; }
+  .corpo li { margin:2px 0; }
+  .guai { margin-top:6px; color:var(--giallo); font-size:15px; }
+  .guai:before { content:"Se va storto: "; font-weight:600; }
+  textarea { width:100%; margin-top:8px; min-height:34px; background:#070919; color:var(--testo); border:1px solid var(--riga); border-radius:6px; padding:6px 8px; font:inherit; font-size:14px; resize:vertical; }
+  textarea::placeholder { color:#5c648e; }
+  .fine { margin-top:30px; padding:14px; border:1px dashed var(--riga); border-radius:8px; color:var(--tenue); font-size:15px; }
+  code { background:#070919; padding:1px 5px; border-radius:4px; font-size:14px; }
+  header { padding-top:calc(14px + env(safe-area-inset-top)); }
+  #installa { display:none; margin:0 0 14px; padding:12px 14px; border:1px solid var(--ciano); border-radius:8px; background:#0a1630; font-size:15px; }
+  #installa b { color:var(--ciano); }
+  .azioni { display:flex; gap:10px; }
+  @media (max-width:600px) {
+    body { font-size:17px; }
+    h1 { font-size:18px; }
+    .corpo { margin-left:0; }
+    .testa input { width:30px; height:30px; }
+    .titolo { font-size:17px; }
+    .chi { font-size:11px; padding:1px 6px; }
+    .ora-fatto { display:none; }
+    main { padding:14px 12px calc(96px + env(safe-area-inset-bottom)); }
+    header { padding-left:12px; padding-right:12px; }
+    .stato .spazio { display:none; }
+    .azioni { position:fixed; left:0; right:0; bottom:0; z-index:6; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:#05060ff5; border-top:1px solid var(--riga); }
+    .azioni button { flex:1; padding:13px 8px; font-size:15px; }
+    .azioni #manda { background:linear-gradient(90deg,#0b6f86,#8a1c70); border-color:transparent; font-weight:600; }
+    textarea { font-size:16px; }
+  }
+  @media print { header { position:static; } button { display:none; } body { background:#fff; color:#000; } .passo { background:#fff; border-color:#999; opacity:1 !important; } textarea { border-color:#999; color:#000; background:#fff; } }
+</style>
+</head>
+<body>
+<header><div class="dentro">
+  <h1>PROMODE<b>OS</b>: i tuoi passi, dal Windows nuovo in poi</h1>
+  <div class="barra"><i id="barra"></i></div>
+  <div class="stato">
+    <span><strong id="conta">0</strong> passi fatti su <strong id="tot">0</strong></span>
+    <span id="adesso"></span>
+    <span class="spazio"></span>
+    <span class="azioni"><button id="manda">Manda il riepilogo</button><button id="copia">Copia</button><button id="azzera">Ricomincia</button></span>
+  </div>
+</div></header>
+
+<main><div class="dentro">
+  <div id="installa"></div>
+  <p class="intro">Fai un passo alla volta e spunta la casella quando è fatto. Se qualcosa è strano, scrivilo nelle note sotto al passo. Quando te lo chiedo, o alla fine, premi <b>Manda il riepilogo</b>.<br>Le spunte restano salvate su questo telefono, anche senza Internet.<br>Etichette: <span class="chi lapo">tu</span> lo fai tu · <span class="chi script">lo script</span> lo fa lui, tu guardi · <span class="chi manda">mandami</span> c'è qualcosa da mandarmi.</p>
+  <div id="lista"></div>
+  <div class="fine">Regola per tutti i passi: se lo script scrive STOP, ERRORE o una riga rossa, non riprovare a caso. Fai una foto e mandamela. Rilanciando <code>INSTALLA_PROMODEOS</code> lo script riparte dal passo giusto. Il diario dello script è in <code>C:\PMO_Installa\diario.txt</code>.</div>
+</div></main>
+
+<script>
+const FASI = [
+ { t: "Prima dello script", s: "nel Windows appena rifatto", p: [
+  { id:"desktop", chi:"lapo", t:"Windows nuovo acceso, sei al desktop",
+    d:["Controlla che sia Windows 11 <b>Pro</b> e che risulti <b>attivato</b>: Impostazioni → Sistema → Attivazione.", "Hai fatto l'accesso con il tuo account."],
+    g:"se non è attivato, di solito basta collegare Internet e aspettare qualche minuto. Se resta così, fermati e scrivimi." },
+  { id:"internet", chi:"lapo", t:"Internet via cavo funziona",
+    d:["Apri un sito qualsiasi: si deve caricare."],
+    g:"se non c'è rete, manca il driver della scheda di rete: installalo a mano dalla cartella DRIVER della chiavetta, poi riprova." },
+  { id:"update", chi:"lapo", t:"Windows Update finché non resta niente",
+    d:["Impostazioni → Windows Update → installa tutto, riavvia, ricontrolla.", "Ripeti finché dice «È tutto aggiornato». Possono servire due o tre giri.", "Va fatto adesso: dopo TRASFORMA gli aggiornamenti automatici restano spenti."] },
+  { id:"chiavetta", chi:"manda", t:"Controlla la chiavetta e mandami una foto",
+    d:["Dentro <code>PACCHETTO_PROMODEOS</code> ci devono essere: <code>INSTALLA_PROMODEOS.cmd</code>, <code>ProModeOptimizer3.exe</code>, la cartella <code>DRIVER</code>.", "In <code>IMPOSTAZIONI</code> ci deve essere la cartella <code>SALVATAGGIO</code> che hai fatto prima di rifare Windows.", "Mandami una foto della cartella aperta e aspetta il mio via."],
+    g:"se manca qualcosa non lanciare lo script: scrivimi." },
+ ]},
+ { t: "Lo script unico", s: "doppio clic su INSTALLA_PROMODEOS, poi fa lui un passo alla volta", p: [
+  { id:"lancio", chi:"lapo", t:"Lancia INSTALLA_PROMODEOS",
+    d:["Doppio clic su <code>INSTALLA_PROMODEOS.cmd</code>, rispondi <b>Sì</b> alla richiesta di Windows.", "Lo script elenca cosa farà: scrivi <b>SI</b> e premi Invio per cominciare."],
+    g:"se dice che questo Windows è installato da più di 30 giorni, fermati e scrivimi." },
+  { id:"copia", chi:"script", t:"Copia la cartella sul PC",
+    d:["Fa da solo: copia tutto in <code>C:\\PMO_Installa</code> e si prepara a ripartire dopo i riavvii."] },
+  { id:"driver", chi:"script", t:"Driver: rete, chipset, scheda video, audio",
+    d:["Per ogni driver chiede «Lancio…?»: premi <b>Invio</b>.", "Il driver AMD apre le sue schermate: seguile fino in fondo.", "Se un installatore chiede di riavviare, scegli <b>dopo</b>: riavvia lo script alla fine."] },
+  { id:"riavvio1", chi:"script", t:"Primo riavvio, poi riparte da solo",
+    d:["Fai l'accesso: la finestra dello script si riapre da sola e continua."],
+    g:"se non si riapre entro un minuto, rilancia INSTALLA_PROMODEOS dalla chiavetta: riprende da dove era." },
+  { id:"licenza", chi:"lapo", t:"PRO MODE OPTIMIZER: metti la licenza",
+    d:["Lo script apre il programma: segui il benvenuto e metti la <b>tua</b> licenza.", "Quando il programma la vede, chiudilo e premi Invio nello script."] },
+  { id:"programmi", chi:"lapo", t:"Discord, Battle.net, ArtTuneKit, controller",
+    d:["Per ogni programma che manca lo script apre la pagina ufficiale e aspetta.", "Scarica, installa, fai l'accesso, poi premi Invio. Con <b>S</b> ne salti uno."] },
+  { id:"rimetti", chi:"script", t:"Rimette le tue impostazioni",
+    d:["Fa da solo: AMD, Discord, Battle.net, ArtTuneKit e controller tornano come erano."],
+    g:"una riga gialla «DA GUARDARE» non ferma lo script: scrivila qui nelle note e vai avanti." },
+  { id:"amd", chi:"script", t:"Impostazioni della scheda video AMD",
+    d:["Fa da solo: mette le 12 voci uguali alle mie."] },
+  { id:"cod", chi:"lapo", t:"Call of Duty: scarica, avvia una volta, chiudi",
+    d:["Scarica il gioco da Battle.net (è il passo più lungo) e avvialo una volta fino al menu.", "Poi <b>chiudilo</b>: a gioco aperto il file non si può cambiare.", "Premi Invio nello script: mette il file delle impostazioni e scrive in verde «File di Call of Duty messo».", "Riapri il gioco e controlla: monitor giusto, <b>2560×1440</b>, <b>240 Hz</b>, FSR 4, limite FPS in partita <b>237</b>."],
+    g:"se lo script scrive «Call of Duty è ancora aperto: chiudilo», chiudi il gioco del tutto e ripremi Invio." },
+  { id:"partita", chi:"lapo", t:"Partita di prova",
+    d:["Gioca una partita vera: gioco, <b>audio</b>, <b>microfono</b> e <b>controller</b> devono funzionare.", "Solo allora scrivi <b>OK</b> nello script."],
+    g:"se qualcosa non va, NON scrivere OK: scrivimi. Va sistemato adesso, dopo TRASFORMA è più difficile." },
+  { id:"rete", chi:"script", t:"Rete: DNS e timestamp",
+    d:["Fa da solo."] },
+  { id:"nome", chi:"lapo", t:"Nome «ProModeOS» nel menu di avvio",
+    d:["Lo script chiede di scrivere <b>PROMODEOS</b>, tutto maiuscolo."] },
+  { id:"boost", chi:"lapo", t:"APPLICA LE OTTIMIZZAZIONI",
+    d:["Si apre il programma alla pagina PROMODEOS: premi <b>APPLICA LE OTTIMIZZAZIONI</b>.", "Se compare «La protezione del sistema di Windows è spenta: non posso creare il punto di ripristino», premi <b>OK</b>: è normale.", "Quando ha finito chiudi il programma e premi Invio nello script."] },
+  { id:"riavvio2", chi:"script", t:"Secondo riavvio, poi riparte da solo",
+    d:["Come il primo: fai l'accesso e lo script si riapre."] },
+  { id:"avviso", chi:"lapo", t:"Hai letto a cosa serve questo Windows",
+    d:["Dopo TRASFORMA antivirus e firewall restano spenti: questo Windows è <b>solo per giocare</b>.", "Niente banca, niente password importanti, niente programmi da siti sconosciuti.", "Spunta solo se ti sta bene."] },
+  { id:"manomissioni", chi:"lapo", t:"Spegni la Protezione da manomissioni",
+    d:["Lo script apre Sicurezza di Windows: spegni <b>Protezione da manomissioni</b>.", "Poi <b>chiudi e riapri</b> il programma: altrimenti TRASFORMA resta spenta."] },
+  { id:"bluetooth", chi:"lapo", t:"Bluetooth e Wi-Fi: decidi prima di TRASFORMA",
+    d:["Cuffie o controller in <b>Bluetooth</b>? Metti la spunta su «Tieni il Bluetooth».", "Ti serve il Wi-Fi? Metti la spunta su «Tieni il Wi-Fi».", "Senza spunta vengono spenti. Se hai un dubbio, scrivimi prima."] },
+  { id:"riepilogo1", chi:"manda", t:"Mandami il riepilogo fin qui",
+    d:["Premi <b>Manda il riepilogo</b> e scegli la nostra chat.", "Così vedo se è tutto a posto prima del passo che non si può disfare."] },
+  { id:"trasforma", chi:"lapo", t:"TRASFORMA",
+    d:["Premi <b>TRASFORMA</b>. Si apre una finestra blu: scrivi <b>PROMODEOS</b> e premi Invio.", "Dura circa tre minuti. Alla fine premi Invio e il PC si riavvia."],
+    g:"se TRASFORMA è grigia, la Protezione da manomissioni è ancora accesa oppure non hai riaperto il programma." },
+ ]},
+ { t: "Dopo la trasformazione", s: "controlli finali", p: [
+  { id:"trasformato", chi:"manda", t:"È ProModeOS: mandami una foto del desktop",
+    d:["Sul desktop c'è lo sfondo nero con la scritta PROMODEOS.", "Nel programma, pagina PROMODEOS, c'è scritto «QUESTO È PROMODEOS»."] },
+  { id:"risultato", chi:"manda", t:"Mandami RISULTATO_PROMODEOS.txt",
+    d:["È sul desktop."] },
+  { id:"riprova", chi:"lapo", t:"Riprova il gioco dentro ProModeOS",
+    d:["Internet funziona, Call of Duty parte, audio, microfono e controller vanno ancora.", "Se usi il Bluetooth: cuffie o controller si collegano."],
+    g:"se cuffie o controller non si collegano più, scrivimi: quasi sempre è il Bluetooth spento da TRASFORMA." },
+  { id:"mano", chi:"lapo", t:"Ultime cose a mano",
+    d:["Pagina PROMODEOS del programma, passo 5: togli <b>Edge</b> e <b>Copilot</b>, <b>Widget</b> spento.", "Poi premi <b>Manda il riepilogo</b> un'ultima volta. Il BIOS lo facciamo più avanti, ti mando io la guida."] },
+ ]},
+];
+
+const CHIAVE = "promodeos_miei_passi_v1";
+let dati = {}; try { dati = JSON.parse(localStorage.getItem(CHIAVE)) || {}; } catch (e) {}
+const salva = () => { try { localStorage.setItem(CHIAVE, JSON.stringify(dati)); } catch (e) {} };
+const NOMI = { lapo: "tu", script: "lo script", manda: "mandami" };
+const tutti = FASI.flatMap(f => f.p);
+const lista = document.getElementById("lista");
+let n = 0;
+for (const f of FASI) {
+  const h = document.createElement("h2"); h.innerHTML = f.t + "<small>" + f.s + "</small>"; lista.append(h);
+  for (const p of f.p) {
+    n++;
+    const el = document.createElement("section"); el.className = "passo"; el.id = "p-" + p.id;
+    el.innerHTML = `<div class="testa"><input type="checkbox" id="c-${p.id}" aria-label="Fatto: ${p.t.replace(/"/g, "")}">
+      <label class="titolo" for="c-${p.id}"><span class="n">${n}.</span>${p.t}</label>
+      <span class="ora-fatto"></span><span class="chi ${p.chi}">${NOMI[p.chi]}</span></div>
+      <div class="corpo"><ul>${p.d.map(x => "<li>" + x + "</li>").join("")}</ul>${p.g ? `<div class="guai">${p.g}</div>` : ""}
+      <textarea rows="1" placeholder="Note (per esempio: cosa c'era scritto, cosa non andava)"></textarea></div>`;
+    lista.append(el);
+    const c = el.querySelector("input"), nota = el.querySelector("textarea");
+    nota.value = (dati[p.id] && dati[p.id].nota) || "";
+    c.checked = !!(dati[p.id] && dati[p.id].ora);
+    c.addEventListener("change", () => {
+      dati[p.id] = dati[p.id] || {};
+      dati[p.id].ora = c.checked ? new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }) : "";
+      salva(); disegna();
+    });
+    nota.addEventListener("input", () => { dati[p.id] = dati[p.id] || {}; dati[p.id].nota = nota.value; salva(); });
+  }
+}
+function disegna() {
+  let fatti = 0, prossimo = null;
+  for (const p of tutti) {
+    const el = document.getElementById("p-" + p.id), ora = dati[p.id] && dati[p.id].ora;
+    el.classList.toggle("fatto", !!ora); el.classList.remove("ora");
+    el.querySelector(".ora-fatto").textContent = ora || "";
+    if (ora) fatti++; else if (!prossimo) prossimo = p;
+  }
+  if (prossimo) document.getElementById("p-" + prossimo.id).classList.add("ora");
+  document.getElementById("conta").textContent = fatti;
+  document.getElementById("tot").textContent = tutti.length;
+  document.getElementById("barra").style.width = (100 * fatti / tutti.length) + "%";
+  document.getElementById("adesso").textContent = prossimo ? "Adesso: " + (tutti.indexOf(prossimo) + 1) + ". " + prossimo.t : "Finito: tutti i passi sono spuntati.";
+}
+document.getElementById("azzera").addEventListener("click", () => {
+  if (!confirm("Tolgo tutte le spunte e le note?")) return;
+  dati = {}; salva();
+  document.querySelectorAll("#lista input").forEach(c => c.checked = false);
+  document.querySelectorAll("#lista textarea").forEach(t => t.value = "");
+  disegna();
+});
+function riepilogo() {
+  const righe = tutti.map((p, i) => { const d = dati[p.id] || {}; return (d.ora ? "[x] " + d.ora : "[ ]      ") + "  " + (i + 1) + ". " + p.t + (d.nota ? "\n            nota: " + d.nota : ""); });
+  return "ProModeOS: riepilogo dei passi (" + new Date().toLocaleString("it-IT") + ")\r\n" + righe.join("\r\n");
+}
+document.getElementById("manda").addEventListener("click", async e => {
+  const testo = riepilogo();
+  if (navigator.share) { try { await navigator.share({ title: "ProModeOS: riepilogo", text: testo }); return; } catch (x) { if (x && x.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(testo); e.target.textContent = "Copiato: incollalo in chat"; } catch (x) { prompt("Copia da qui:", testo); }
+  setTimeout(() => e.target.textContent = "Manda il riepilogo", 2500);
+});
+document.getElementById("copia").addEventListener("click", async e => {
+  const testo = riepilogo();
+  try { await navigator.clipboard.writeText(testo); e.target.textContent = "Copiato"; }
+  catch (x) { prompt("Copia da qui:", testo); }
+  setTimeout(() => e.target.textContent = "Copia", 1500);
+});
+disegna();
+// app: funziona senza rete e spiega come metterla sulla schermata Home
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+const comeApp = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+if (!comeApp) {
+  const box = document.getElementById("installa"), ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  box.innerHTML = ios ? "<b>Per averla come app:</b> tocca il tasto Condividi di Safari (il quadrato con la freccia) e scegli «Aggiungi alla schermata Home». Poi aprila dall'icona."
+                      : "<b>Per averla come app:</b> apri il menu del browser (i tre puntini) e scegli «Installa app» o «Aggiungi a schermata Home». Poi aprila dall'icona.";
+  box.style.display = "block";
+}
+</script>
+</body>
+</html>
